@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { projects } from "@/lib/projects";
+import { useProjects } from "@/hooks/useProjects";
 
 export function CaseStudies() {
+  const projects = useProjects();
   return (
     <section id="work" className="border-b border-border bg-card/20">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
@@ -22,8 +23,8 @@ export function CaseStudies() {
           </Link>
         </div>
         <p className="mt-6 max-w-xl text-base text-muted-foreground">
-          Every project is broken down by the problem, the build, and the
-          measurable outcome — not just screenshots.
+          Every project is broken down by the problem, the build, and the measurable outcome — not
+          just screenshots.
         </p>
         <div className="mt-14 space-y-16">
           {projects.map((p) => (
@@ -52,17 +53,11 @@ export function CaseStudies() {
                   <div className="mt-6 space-y-4">
                     <div>
                       <p className="eyebrow text-xs text-primary">THE PROBLEM</p>
-                      <p className="mt-1 text-sm text-foreground">
-                        {p.challenge}
-                      </p>
+                      <p className="mt-1 text-sm text-foreground">{p.challenge}</p>
                     </div>
                     <div>
-                      <p className="eyebrow text-xs text-primary">
-                        THE SOLUTION
-                      </p>
-                      <p className="mt-1 text-sm text-foreground">
-                        {p.solution}
-                      </p>
+                      <p className="eyebrow text-xs text-primary">THE SOLUTION</p>
+                      <p className="mt-1 text-sm text-foreground">{p.solution}</p>
                     </div>
                   </div>
                 </div>

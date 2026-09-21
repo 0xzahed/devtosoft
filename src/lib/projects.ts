@@ -1,4 +1,6 @@
 export type Project = {
+  /** Database id. Absent for the built-in static fallback entries. */
+  id?: number;
   slug: string;
   tag: string;
   title: string;
@@ -15,6 +17,8 @@ export type Project = {
   stack: string[];
   services: string[];
   testimonial?: { quote: string; name: string; role: string };
+  /** Display order. Absent for the built-in static fallback entries. */
+  sortOrder?: number;
 };
 
 export const projects: Project[] = [

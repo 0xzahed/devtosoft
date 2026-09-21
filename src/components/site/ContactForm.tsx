@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { submitContactFn } from "@/lib/admin-server";
 import { useContent } from "@/components/site/ContentProvider";
 
 export function ContactForm() {
@@ -9,8 +10,8 @@ export function ContactForm() {
   const needs = content.contact.formDefaults.needs.length
     ? content.contact.formDefaults.needs
     : ["Web platform", "Not sure yet"];
-  const [budget, setBudget] = useState(budgets[1] ?? budgets[0]);
-  const [need, setNeed] = useState(needs[0]);
+  const [budget, setBudget] = useState(budgets[1] ?? budgets[0] ?? "");
+  const [need, setNeed] = useState(needs[0] ?? "");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [msg, setMsg] = useState("");
@@ -29,6 +30,8 @@ export function ContactForm() {
       className="grid gap-6"
       onSubmit={(e) => {
         e.preventDefault();
+        // Store a copy in PostgreSQL (best-effort), then open the mail client.
+        submitContactFn({ data: { name, email, need, budget, message: msg } }).catch(() => {});
         window.location.href = mailto;
       }}
     >

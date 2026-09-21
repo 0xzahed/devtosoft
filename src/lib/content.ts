@@ -25,6 +25,16 @@ export type WhyPoint = {
   icon: string;
 };
 
+export type TechTool = { name: string; logo: string };
+export type TechRing = {
+  id: string;
+  label: string;
+  radius: number;
+  duration: number;
+  reverse: boolean;
+  tools: TechTool[];
+};
+
 export type SiteContent = {
   global: {
     siteName: string;
@@ -125,6 +135,18 @@ export type SiteContent = {
       budgets: string[];
       needs: string[];
     };
+  };
+  techStack: {
+    title: string;
+    tagline: string;
+    body1: string;
+    body2: string;
+    badgeValue: string;
+    badgeLabel: string;
+    clientsTitle: string;
+    trustedTitle: string;
+    trusted: string[];
+    rings: TechRing[];
   };
   finalCta: {
     title: string;
@@ -234,13 +256,34 @@ export const defaultContent: SiteContent = {
   problems: {
     title: "YOU HAVE A PRODUCT PROBLEM.",
     accentLine: "WE HAVE A TEAM FOR IT.",
-    subtitle: "Every client arrives with a different friction point. Here is how we attack each one.",
+    subtitle:
+      "Every client arrives with a different friction point. Here is how we attack each one.",
     items: [
-      { q: "NEED TO LAUNCH?", s: "Turn your idea into a production-ready MVP in weeks, not months.", icon: "🚀" },
-      { q: "NEED TO SCALE?", s: "Refactor and scale your existing platform without a full rewrite.", icon: "📈" },
-      { q: "NEED AI?", s: "Add practical AI automation — assistants, RAG, document intelligence.", icon: "🧠" },
-      { q: "NEED TO SHIP FASTER?", s: "Extend your engineering team with senior specialists who match your pace.", icon: "⚡" },
-      { q: "LEGACY SYSTEMS?", s: "Modernize without rewriting everything. Incrementally, with zero downtime.", icon: "🔧" },
+      {
+        q: "NEED TO LAUNCH?",
+        s: "Turn your idea into a production-ready MVP in weeks, not months.",
+        icon: "🚀",
+      },
+      {
+        q: "NEED TO SCALE?",
+        s: "Refactor and scale your existing platform without a full rewrite.",
+        icon: "📈",
+      },
+      {
+        q: "NEED AI?",
+        s: "Add practical AI automation — assistants, RAG, document intelligence.",
+        icon: "🧠",
+      },
+      {
+        q: "NEED TO SHIP FASTER?",
+        s: "Extend your engineering team with senior specialists who match your pace.",
+        icon: "⚡",
+      },
+      {
+        q: "LEGACY SYSTEMS?",
+        s: "Modernize without rewriting everything. Incrementally, with zero downtime.",
+        icon: "🔧",
+      },
     ],
   },
   ai: {
@@ -251,9 +294,18 @@ export const defaultContent: SiteContent = {
       "We build AI products that work inside your workflow, not beside it. Every system ships with guardrails, audit trails and your data staying where it belongs.",
     cta: "Explore AI solutions",
     items: [
-      { t: "AI ASSISTANTS", d: "Internal knowledge and customer support agents that understand your product." },
-      { t: "DOCUMENT INTELLIGENCE", d: "OCR, extraction and automated processing for invoices, forms and reports." },
-      { t: "RAG SYSTEMS", d: "Search and answer over private company data with sourced citations." },
+      {
+        t: "AI ASSISTANTS",
+        d: "Internal knowledge and customer support agents that understand your product.",
+      },
+      {
+        t: "DOCUMENT INTELLIGENCE",
+        d: "OCR, extraction and automated processing for invoices, forms and reports.",
+      },
+      {
+        t: "RAG SYSTEMS",
+        d: "Search and answer over private company data with sourced citations.",
+      },
       { t: "WORKFLOW AGENTS", d: "Automate repetitive business operations end to end." },
       { t: "AI INTEGRATIONS", d: "Connect AI capabilities to your existing software and APIs." },
     ],
@@ -300,11 +352,31 @@ export const defaultContent: SiteContent = {
     accentLine: "PRINCIPLES",
     subtitle: "Five rules that guide everything we ship.",
     items: [
-      { n: "01", t: "UNDERSTAND BEFORE BUILDING", d: "We investigate the problem before writing a single line of code." },
-      { n: "02", t: "DESIGN FOR PRODUCTION", d: "Architecture considers scale, security, and maintenance from day one." },
-      { n: "03", t: "SHIP CONTINUOUSLY", d: "Small releases instead of one giant launch. Demo every two weeks." },
-      { n: "04", t: "MEASURE WHAT MATTERS", d: "Performance and business metrics guide every iteration." },
-      { n: "05", t: "LEAVE YOU INDEPENDENT", d: "Documentation, source code, and infrastructure stay yours." },
+      {
+        n: "01",
+        t: "UNDERSTAND BEFORE BUILDING",
+        d: "We investigate the problem before writing a single line of code.",
+      },
+      {
+        n: "02",
+        t: "DESIGN FOR PRODUCTION",
+        d: "Architecture considers scale, security, and maintenance from day one.",
+      },
+      {
+        n: "03",
+        t: "SHIP CONTINUOUSLY",
+        d: "Small releases instead of one giant launch. Demo every two weeks.",
+      },
+      {
+        n: "04",
+        t: "MEASURE WHAT MATTERS",
+        d: "Performance and business metrics guide every iteration.",
+      },
+      {
+        n: "05",
+        t: "LEAVE YOU INDEPENDENT",
+        d: "Documentation, source code, and infrastructure stay yours.",
+      },
     ],
   },
   security: {
@@ -330,7 +402,16 @@ export const defaultContent: SiteContent = {
   industries: {
     eyebrow: "INDUSTRIES WE SERVE",
     name: "BUILT FOR EVERYWHERE.",
-    items: ["Fintech", "Logistics", "Retail", "Healthcare", "Education", "Real estate", "Manufacturing", "Media"],
+    items: [
+      "Fintech",
+      "Logistics",
+      "Retail",
+      "Healthcare",
+      "Education",
+      "Real estate",
+      "Manufacturing",
+      "Media",
+    ],
   },
   pricing: {
     title: "ENGAGEMENT",
@@ -392,19 +473,41 @@ export const defaultContent: SiteContent = {
   faq: {
     title: "FAQ",
     items: [
-      { q: "How fast can you start?", a: "Usually within one week. Discovery can begin in 48 hours for urgent projects." },
-      { q: "Do we own the code?", a: "Yes. Everything lives in your repository from day one, under your license." },
-      { q: "Can you work with our existing team?", a: "Often we do. We plug into your board, your reviews and your release process." },
-      { q: "What about maintenance after launch?", a: "We offer a support retainer with monitoring, patching and an agreed response SLA." },
-      { q: "How do you handle NDAs and security?", a: "NDA before the first call if you want. We follow least-privilege access and audited secrets." },
-      { q: "How much does a typical project cost?", a: "Sprints start at $2,900, product squads from $7,500/month. Retainers are scoped to your needs." },
-      { q: "Who owns the source code?", a: "You do, from day one. Everything lives in your repository under your license." },
+      {
+        q: "How fast can you start?",
+        a: "Usually within one week. Discovery can begin in 48 hours for urgent projects.",
+      },
+      {
+        q: "Do we own the code?",
+        a: "Yes. Everything lives in your repository from day one, under your license.",
+      },
+      {
+        q: "Can you work with our existing team?",
+        a: "Often we do. We plug into your board, your reviews and your release process.",
+      },
+      {
+        q: "What about maintenance after launch?",
+        a: "We offer a support retainer with monitoring, patching and an agreed response SLA.",
+      },
+      {
+        q: "How do you handle NDAs and security?",
+        a: "NDA before the first call if you want. We follow least-privilege access and audited secrets.",
+      },
+      {
+        q: "How much does a typical project cost?",
+        a: "Sprints start at $2,900, product squads from $7,500/month. Retainers are scoped to your needs.",
+      },
+      {
+        q: "Who owns the source code?",
+        a: "You do, from day one. Everything lives in your repository under your license.",
+      },
     ],
   },
   contact: {
     title: "GOT A PROJECT?",
     accentLine: ".",
-    subtitle: "Tell us what you want to build. We reply within one working day with a scope and a timeline.",
+    subtitle:
+      "Tell us what you want to build. We reply within one working day with a scope and a timeline.",
     formDefaults: {
       budgets: ["< $5k", "$5k – $20k", "$20k – $50k", "$50k+"],
       needs: ["Web platform", "Mobile app", "AI automation", "Cloud & DevOps", "Not sure yet"],
@@ -414,6 +517,156 @@ export const defaultContent: SiteContent = {
     title: "LET'S BUILD SOMETHING THAT LASTS.",
     cta: "hello@dev2soft.com",
   },
+  techStack: {
+    title: "TECH STACK",
+    tagline: "tools we trust",
+    body1: "Boring, proven tools where it matters. New tools only where they earn their place.",
+    body2:
+      "We don't chase hype. We pick the stack that ships fastest, scales hardest and survives the team growing from 2 to 200.",
+    badgeValue: "24+",
+    badgeLabel: "TOOLS WE TRUST",
+    clientsTitle: "BUILT FOR REAL CLIENTS",
+    trustedTitle: "ALSO TRUSTED BY",
+    trusted: [
+      "NorthPay",
+      "Lumo",
+      "FleetIQ",
+      "MediCore",
+      "LearnLoop",
+      "VantageAI",
+      "BuildSpace",
+      "NovaPay",
+    ],
+    rings: [
+      {
+        id: "frontend",
+        label: "FRONTEND",
+        radius: 46,
+        duration: 62,
+        reverse: false,
+        tools: [
+          {
+            name: "React",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+          },
+          {
+            name: "Next.js",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg",
+          },
+          {
+            name: "TypeScript",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
+          },
+          {
+            name: "Tailwind",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
+          },
+          {
+            name: "Vite",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vite/vite-original.svg",
+          },
+          {
+            name: "Redux",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redux/redux-original.svg",
+          },
+        ],
+      },
+      {
+        id: "backend",
+        label: "BACKEND",
+        radius: 36,
+        duration: 48,
+        reverse: true,
+        tools: [
+          {
+            name: "Node.js",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
+          },
+          {
+            name: "Python",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
+          },
+          {
+            name: "Go",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg",
+          },
+          {
+            name: "FastAPI",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg",
+          },
+          {
+            name: "NestJS",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nestjs/nestjs-original.svg",
+          },
+          {
+            name: "Express",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg",
+          },
+          {
+            name: "PostgreSQL",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
+          },
+          {
+            name: "Redis",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg",
+          },
+        ],
+      },
+      {
+        id: "cloud",
+        label: "SERVER / CLOUD",
+        radius: 26,
+        duration: 36,
+        reverse: false,
+        tools: [
+          {
+            name: "AWS",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+          },
+          {
+            name: "Docker",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg",
+          },
+          {
+            name: "Kubernetes",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-plain-wordmark.svg",
+          },
+          {
+            name: "Terraform",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/terraform/terraform-original.svg",
+          },
+          {
+            name: "Cloudflare",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cloudflare/cloudflare-original.svg",
+          },
+          {
+            name: "Kafka",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachekafka/apachekafka-original.svg",
+          },
+        ],
+      },
+      {
+        id: "ai",
+        label: "AI / ML",
+        radius: 15,
+        duration: 26,
+        reverse: true,
+        tools: [
+          { name: "OpenAI", logo: "https://api.iconify.design/logos:openai.svg" },
+          { name: "LangChain", logo: "https://cdn.simpleicons.org/langchain/white" },
+          { name: "Pinecone", logo: "https://api.iconify.design/logos:pinecone.svg" },
+          {
+            name: "PyTorch",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg",
+          },
+          {
+            name: "TensorFlow",
+            logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tensorflow/tensorflow-original.svg",
+          },
+        ],
+      },
+    ],
+  },
 };
 
 export function loadContent(): SiteContent {
@@ -421,8 +674,60 @@ export function loadContent(): SiteContent {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaultContent;
-    const parsed = JSON.parse(raw) as SiteContent;
-    return { ...defaultContent, ...parsed };
+    const parsed: unknown = JSON.parse(raw);
+    return sanitizeContent(parsed);
+  } catch {
+    return defaultContent;
+  }
+}
+
+type PlainObj = Record<string, unknown>;
+const isPlainObj = (v: unknown): v is PlainObj =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
+/**
+ * Deep-merge untrusted data (localStorage / DB / network) over the defaults,
+ * keeping only type-compatible values. Guarantees a render-safe SiteContent
+ * no matter how corrupt or outdated the stored shape is. Never throws.
+ */
+function pickDefault<T>(def: T, over: unknown): T {
+  if (typeof def === "string") return (typeof over === "string" ? over : def) as T;
+  if (typeof def === "number") {
+    return (typeof over === "number" && Number.isFinite(over) ? over : def) as T;
+  }
+  if (typeof def === "boolean") return (typeof over === "boolean" ? over : def) as T;
+  if (Array.isArray(def)) {
+    if (!Array.isArray(over)) return def;
+    if (over.length === 0) return over as T;
+    const template: unknown = def[0];
+    if (typeof template === "string") {
+      return over.filter((x): x is string => typeof x === "string") as T;
+    }
+    if (typeof template === "number") {
+      return over.filter((x): x is number => typeof x === "number" && Number.isFinite(x)) as T;
+    }
+    if (typeof template === "boolean") {
+      return over.filter((x): x is boolean => typeof x === "boolean") as T;
+    }
+    if (isPlainObj(template)) {
+      return over.filter(isPlainObj).map((x) => pickDefault(template, x)) as T;
+    }
+    return def;
+  }
+  if (isPlainObj(def)) {
+    if (!isPlainObj(over)) return def;
+    const out: PlainObj = {};
+    for (const key of Object.keys(def)) {
+      out[key] = pickDefault(def[key], over[key]);
+    }
+    return out as T;
+  }
+  return def;
+}
+
+export function sanitizeContent(value: unknown): SiteContent {
+  try {
+    return pickDefault(defaultContent, value);
   } catch {
     return defaultContent;
   }
@@ -436,4 +741,14 @@ export function saveContent(content: SiteContent) {
 export function resetContent() {
   if (typeof window === "undefined") return;
   window.localStorage.removeItem(STORAGE_KEY);
+}
+
+/** Runtime shape check for content loaded from the database (untrusted JSON). */
+export function isSiteContent(value: unknown): value is SiteContent {
+  if (typeof value !== "object" || value === null) return false;
+  const v = value as Record<string, unknown>;
+  for (const key of ["global", "navbar", "hero", "services", "contact", "finalCta", "techStack"]) {
+    if (typeof v[key] !== "object" || v[key] === null) return false;
+  }
+  return true;
 }

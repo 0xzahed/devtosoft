@@ -17,6 +17,7 @@ dist-ssr
 .netlify
 .vercel
 *.local
+.env
 
 # Wrangler / Cloudflare
 .wrangler/

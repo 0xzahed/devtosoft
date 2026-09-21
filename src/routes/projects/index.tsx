@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { projects } from "@/lib/projects";
+import { useProjects } from "@/hooks/useProjects";
 import { BottomNav } from "@/components/site/BottomNav";
 
 export const Route = createFileRoute("/projects/")({
@@ -17,6 +17,7 @@ export const Route = createFileRoute("/projects/")({
 });
 
 function ProjectsPage() {
+  const projects = useProjects();
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur">

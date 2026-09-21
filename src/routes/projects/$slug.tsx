@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { getProject, projects } from "@/lib/projects";
+import { getProject, type Project } from "@/lib/projects";
+import { loadProjects } from "@/lib/projects-data";
 import { BottomNav } from "@/components/site/BottomNav";
 
 export const Route = createFileRoute("/projects/$slug")({
@@ -16,20 +17,26 @@ export const Route = createFileRoute("/projects/$slug")({
       ],
     };
   },
-  loader: ({ params }) => {
-    const project = getProject(params.slug);
-    if (!project) {
+  loader: async ({ params }): Promise<{ project: Project; next: Project }> => {
+    // DB first (admin edits apply instantly), static list as fallback.
+    const all = await loadProjects();
+    const index = all.findIndex((p) => p.slug === params.slug);
+    if (index < 0) {
       throw notFound();
     }
-    const index = projects.findIndex((p) => p.slug === params.slug);
-    const next = projects[(index + 1) % projects.length];
+    const project = all[index]!;
+    const next = all[(index + 1) % all.length] ?? all[0];
+    if (!next) {
+      throw notFound();
+    }
     return { project, next };
   },
   component: ProjectDetailPage,
 });
 
 function ProjectDetailPage() {
-  const { project, next } = Route.useLoaderData();
+  const loaderData = Route.useLoaderData() as { project: Project; next: Project };
+  const { project, next } = loaderData;
 
   return (
     <div className="min-h-screen bg-background">
@@ -127,7 +134,7 @@ function ProjectDetailPage() {
                   Results<span className="text-primary">.</span>
                 </h2>
                 <ul className="mt-4 space-y-3">
-                  {project.results.map((r) => (
+                  {project.results.map((r: string) => (
                     <li key={r} className="flex gap-3 text-sm text-muted-foreground sm:text-base">
                       <span className="mt-0.5 text-primary">▸</span>
                       <span>{r}</span>
@@ -141,7 +148,7 @@ function ProjectDetailPage() {
               <div>
                 <h3 className="eyebrow text-xs text-muted-foreground">Tech stack</h3>
                 <ul className="mt-3 space-y-2">
-                  {project.stack.map((s) => (
+                  {project.stack.map((s: string) => (
                     <li
                       key={s}
                       className="border-b border-border py-2 font-mono text-sm text-muted-foreground"
@@ -154,7 +161,7 @@ function ProjectDetailPage() {
               <div>
                 <h3 className="eyebrow text-xs text-muted-foreground">Services used</h3>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {project.services.map((s) => (
+                  {project.services.map((s: string) => (
                     <span
                       key={s}
                       className="border border-border px-3 py-1 font-mono text-xs text-muted-foreground"
