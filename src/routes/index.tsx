@@ -81,10 +81,7 @@ function Index() {
             </p>
             <h1 className="mt-6 max-w-4xl text-[clamp(2.5rem,6vw,4.5rem)] text-foreground">
               {hero.headline.map((line, i) => (
-                <span
-                  key={i}
-                  className={i === hero.headline.length - 1 ? "text-primary" : ""}
-                >
+                <span key={i} className={i === hero.headline.length - 1 ? "text-primary" : ""}>
                   {line}
                   <br />
                 </span>
@@ -119,7 +116,10 @@ function Index() {
 
         <ProblemsWeSolve />
 
-        <section id="services" className="grid-lines relative overflow-hidden border-b border-border">
+        <section
+          id="services"
+          className="grid-lines relative overflow-hidden border-b border-border"
+        >
           <div className="volt-glow pointer-events-none absolute -bottom-20 left-1/2 h-[20rem] w-[20rem] -translate-x-1/2 rounded-full" />
           <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
             <h2 className="text-4xl md:text-5xl">
@@ -155,14 +155,16 @@ function Index() {
               <div className="flex w-max animate-[marquee_25s_linear_infinite]">
                 {[0, 1].map((dup) => (
                   <div key={dup} className="flex shrink-0 gap-12">
-                    {services.items.flatMap((s) => s.tags).map((tag) => (
-                      <span
-                        key={tag}
-                        className="font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
-                      >
-                        {tag} <span className="opacity-30">///</span>
-                      </span>
-                    ))}
+                    {services.items
+                      .flatMap((s) => s.tags)
+                      .map((tag) => (
+                        <span
+                          key={tag}
+                          className="font-mono text-sm text-muted-foreground transition-colors hover:text-primary"
+                        >
+                          {tag} <span className="opacity-30">///</span>
+                        </span>
+                      ))}
                   </div>
                 ))}
               </div>
@@ -177,7 +179,10 @@ function Index() {
         <WhyUs />
         <EngineeringPrinciples />
 
-        <section id="process" className="grid-lines relative overflow-hidden border-b border-border">
+        <section
+          id="process"
+          className="grid-lines relative overflow-hidden border-b border-border"
+        >
           <div className="volt-glow pointer-events-none absolute -right-40 top-0 h-[24rem] w-[24rem] rounded-full" />
           <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
             <h2 className="text-4xl md:text-5xl">
@@ -239,7 +244,10 @@ function Index() {
                 </p>
                 <p className="text-muted-foreground">
                   PHONE:{" "}
-                  <a href={`tel:${global.contactPhone.replace(/\s/g, "")}`} className="text-primary hover:underline">
+                  <a
+                    href={`tel:${global.contactPhone.replace(/\s/g, "")}`}
+                    className="text-primary hover:underline"
+                  >
                     {global.contactPhone}
                   </a>
                 </p>
@@ -308,7 +316,10 @@ function Index() {
                 </a>
               </li>
               <li>
-                <a href={`tel:${global.contactPhone.replace(/\s/g, "")}`} className="hover:text-foreground">
+                <a
+                  href={`tel:${global.contactPhone.replace(/\s/g, "")}`}
+                  className="hover:text-foreground"
+                >
                   {global.contactPhone}
                 </a>
               </li>
